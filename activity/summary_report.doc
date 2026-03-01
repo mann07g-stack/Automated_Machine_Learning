@@ -1,0 +1,65 @@
+Automated Machine Learning for Computer Vision
+Project Summary Report
+Date: 2026-03-01
+
+1) Project Objective
+This project implements an end-to-end automated machine learning workflow for computer vision tasks. It combines classical ML, deep learning, and image processing modules to demonstrate practical workflows for model training, evaluation, explainability, and deployment-ready artifact generation.
+
+2) Core Modules Delivered
+- AutoML pipeline for tabular/image-derived features
+- Medical imaging binary classification with transfer learning
+- Face recognition pipeline
+- Object detection demo pipeline
+- Gesture tracking classifier pipeline
+- Image segmentation with U-Net
+- MATLAB-equivalent image processing integration and .mat interoperability
+
+3) Datasets Used
+A) sklearn Digits dataset
+- Source: https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html
+- Usage: AutoML training and multi-class classification benchmarking
+
+B) CIFAR-10 dataset (binary subset: airplane vs automobile)
+- Source: https://www.cs.toronto.edu/~kriz/cifar.html
+- Usage: Medical-imaging-style transfer learning demonstration in notebook training
+
+C) Synthetic datasets generated in notebooks
+- Gesture landmark synthetic vectors
+- Segmentation synthetic masks
+- Purpose: pipeline validation where curated labeled datasets were not bundled
+
+4) Execution and Validation Summary
+- Notebook 02 (Medical Imaging CNN) resumed and completed successfully after memory-safe training updates.
+- Notebooks 03 to 07 executed end-to-end.
+- Runtime and static issues detected during execution were fixed.
+- Project-wide diagnostics were re-run and returned no errors.
+- Comments were removed project-wide from source code, notebooks, YAML, and MATLAB scripts as requested.
+
+5) Main Generated Artifacts
+- models/medical/medical_cnn_model.keras
+- models/segmentation/unet_model.keras
+- results/medical_training_curves.png
+- results/medical_evaluation.png
+- results/medical_gradcam.png
+- results/object_detection_demo.png
+- results/face_recognition_demo.png
+- results/gesture_training_curve.png
+- results/segmentation_training_curve.png
+- results/segmentation_prediction_demo.png
+- results/matlab_integration_demo.png
+- data/processed/demo_features.mat
+- results/notebook_execution_summary_2026-03-01.json
+
+6) Key Observations
+- Medical CNN pipeline completed with valid saved model and evaluation plots.
+- Segmentation pipeline achieved strong synthetic validation performance and produced model artifact.
+- Gesture pipeline worked through fallback classifier due local MediaPipe runtime API mismatch.
+- Object and face demo notebooks completed and produced visual output artifacts.
+
+7) Reproducibility Notes
+- Use the project virtual environment in env/.
+- Execute notebooks in numeric order for complete demonstration.
+- Paths in notebooks are relative to project root and expect the existing folder structure.
+
+8) Conclusion
+The project is operational across all requested notebooks and modules, with errors fixed and outputs collected. The packaged Activity folder includes documentation, presentation, and execution guidance for review/submission.

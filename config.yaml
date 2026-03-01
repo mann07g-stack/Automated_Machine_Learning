@@ -1,0 +1,91 @@
+
+project:
+  name: "AutoML Computer Vision"
+  version: "1.0.0"
+  description: "Real-time Computer Vision with AutoML using Python & MATLAB"
+
+paths:
+  data_dir: "data/"
+  raw_data: "data/raw/"
+  processed_data: "data/processed/"
+  models_dir: "models/"
+  logs_dir: "logs/"
+  results_dir: "results/"
+  matlab_scripts: "matlab/"
+
+camera:
+  device_id: 0
+  frame_width: 640
+  frame_height: 480
+  fps: 30
+
+face_recognition:
+  model: "hog"                # hog | cnn
+  tolerance: 0.6
+  encoding_model: "large"     # small | large
+  known_faces_dir: "data/known_faces/"
+  min_confidence: 0.5
+
+object_detection:
+  model: "ssd_mobilenet_v2"
+  confidence_threshold: 0.5
+  nms_threshold: 0.4
+  input_size: [300, 300]
+  classes_file: "config/coco_classes.txt"
+
+medical_imaging:
+  model: "resnet50"
+  image_size: [224, 224]
+  num_classes: 2
+  batch_size: 32
+  epochs: 50
+  learning_rate: 0.0001
+  augmentation: true
+  dataset: "data/medical/"
+
+segmentation:
+  model: "unet"
+  backbone: "resnet34"
+  image_size: [256, 256]
+  num_classes: 21
+  batch_size: 16
+  epochs: 100
+
+gesture_tracking:
+  model: "mediapipe"
+  max_hands: 2
+  min_detection_confidence: 0.7
+  min_tracking_confidence: 0.5
+
+automl:
+  engine: "optuna"            # optuna | auto-sklearn
+  n_trials: 100
+  timeout: 3600               # seconds
+  metric: "accuracy"
+  cross_validation: 5
+  early_stopping: true
+  early_stopping_patience: 10
+
+evaluation:
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1_score
+    - mean_average_precision
+    - confusion_matrix
+    - roc_auc
+  report_format: "html"
+
+training:
+  seed: 42
+  device: "auto"              # auto | cpu | gpu
+  mixed_precision: true
+  checkpoint_interval: 5
+  early_stopping_patience: 10
+
+logging:
+  level: "INFO"
+  log_to_file: true
+  mlflow_tracking: true
+  mlflow_uri: "mlruns/"
